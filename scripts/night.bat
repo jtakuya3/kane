@@ -15,6 +15,9 @@ type "%OUT%"
 echo.
 echo ---- 固定監視銘柄の乖離ライン（30%%・20%%・15%%）---- >> "%OUT%"
 %PY% -m kane.line_watch >> "%OUT%"
+echo.
+echo ---- 新株予約権の行使状況（TDnet → kane_data\warrants.sqlite）---- >> "%OUT%"
+%PY% -m kane.warrants update >> "%OUT%" 2>&1
 if not "%EXTRA%"=="" (
   echo ---- 追加銘柄 %EXTRA% ---- >> "%OUT%"
   %PY% -m kane.line %EXTRA% >> "%OUT%"
